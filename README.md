@@ -103,5 +103,7 @@ Use the following CIA-based asset-oriented checklist for each asset:
 # Sample Output Table
 
 <img width="1025" height="191" alt="Screenshot 2026-08-22 115217" src="https://github.com/user-attachments/assets/9edd7229-6cb7-465b-bdf0-772d6abe4fd6" />
+
 # Result
+
 All active cloud storage assets across AWS and Azure have been identified and assessed for security posture based on CIA principles, access control, encryption, and risk level.
