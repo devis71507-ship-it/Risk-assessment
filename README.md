@@ -1,109 +1,152 @@
-# Risk-assessment
-## EXP : 5 - ASSET ORIENTED RISK ASSESSMENT OF STORAGE ASSETS IN AWS AND AZURE
-# Aim
-To perform an asset-oriented risk assessment of cloud storage assets including:
+# EXPERIMENT 4
+## NAME  : DEVI S
+## REGNO : 212225100008
 
-AWS Elastic Block Store (EBS)
+## ASSET-ORIENTED RISK ASSESSMENT OF STORAGE ASSETS IN AWS 
 
-AWS Elastic File System (EFS)
 
-Azure Files (File Storage)
+## Aim
 
-# Pre-requisites
-# 1. Background
-Cloud storage services offer flexible, scalable options for storing data. However, each storage type brings distinct security risks and configurations. This experiment focuses on identifying assets and performing a detailed risk assessment based on:
+To identify storage assets in *AWS S3*.
 
-Confidentiality, Integrity, and Availability (CIA)
 
-Access control
+## Software / Cloud Services Required
 
-Encryption
+- AWS Account
+- Microsoft Azure Account
+- Web Browser
+- Internet Connection
 
-Auditing capabilities
+### Cloud Services Used
 
-# 2. Tools Required
-AWS Console with EC2, EBS, and EFS access
+| Cloud Platform | Storage Service |
+|---|---|
+| AWS | Amazon S3 |
 
-Azure Portal with Storage Account access
 
-IAM credentials with sufficient permissions
+## AWS S3 STORAGE ASSESSMENT
 
-Risk Assessment Template (provided)
+## Step 1: Login to AWS
 
-Internet browser
+1. Open the AWS Management Console.
+2. Sign in using your AWS account.
+3. Search for *S3*.
+4. Select *Amazon S3*.
 
-Microsoft Excel or Google Sheets for tabulating findings
 
-# Procedure:
-# Part A: Identifying AWS Storage Assets
-# Step 1: Login to AWS Console
-Go to: https://aws.amazon.com/console
+## Step 2: Select the S3 Bucket
 
-Log in using IAM or root credentials
+1. Click *Buckets*.
+2. Select the S3 bucket created in the previous experiment.
+3. Record:
+   - Bucket name
+   - AWS Region
+   - Number/type of objects
 
-# Step 2: Identify EBS Volumes
-Navigate to: EC2 > Volumes (under Elastic Block Store)
+<img width="1911" height="968" alt="image" src="https://github.com/user-attachments/assets/f4410814-4fb6-42ee-a7e5-8c7423f1bbe3" />
 
-Record the following:
 
-Volume ID
+## Step 3: Check Block Public Access
 
-Size and Type (e.g., gp2, io1)
+1. Open the S3 bucket.
+2. Select *Permissions*.
+3. Locate *Block public access (bucket settings)*.
+4. Check *Block all public access*.
 
-Availability Zone
+### Record
 
-Attached instance (if any)
+- *ON* → Secure configuration
+- *OFF* → Potential public-access risk
 
-Encryption status
 
-Tags
+<img width="1917" height="908" alt="image" src="https://github.com/user-attachments/assets/c26736bc-22cb-421e-8015-13367c20bb6d" />
 
-# Step 3: Identify EFS File Systems
-Go to: EFS > File systems
 
- Record:
+## Step 4: Check Bucket Versioning
 
-File system ID and name
+1. Select the *Properties* tab.
+2. Locate *Bucket Versioning*.
+3. Record whether it is:
+   - Enabled
+   - Disabled
 
-Mount targets (AZs)
+### Security Purpose
 
-Throughput mode (bursting/provisioned)
+Versioning helps recover previous versions of objects after accidental deletion or modification.
 
-Performance mode
+<img width="1917" height="916" alt="image" src="https://github.com/user-attachments/assets/68b31b66-18c2-4e62-9a7f-7871846d1b90" />
 
-Lifecycle policy
 
-Encryption at rest status
 
-# Part B: Identifying Azure File Storage Assets
-# Step 4:
-Login to Azure Portal
-Go to: https://portal.azure.com
+## Step 5: Check Default Encryption
 
-Log in using credentials with access to storage accounts
+1. Stay in the *Properties* tab.
+2. Locate *Default encryption*.
+3. Record the encryption type.
 
-# Step 5: View File Shares
-Navigate to: Storage Accounts > Choose Account > File Shares
-Record:
+### Possible Configurations
 
-Name
+- SSE-S3
+- SSE-KMS
+- DSSE-KMS
 
-Quota (in GB)
+### Security Purpose
 
-Used space
+Encryption protects stored data from unauthorized disclosure.
 
-Protocol (SMB/NFS)
+<img width="1917" height="913" alt="image" src="https://github.com/user-attachments/assets/e58d8f2e-e76d-447b-b6cc-81668a6714c7" />
 
-Authentication method (SAS Tokens, Azure AD, Shared Keys)
 
-Snapshot policies
-# Risk Assessment Methodology
-Use the following CIA-based asset-oriented checklist for each asset:
-<img width="843" height="442" alt="Screenshot 2026-08-22 115208" src="https://github.com/user-attachments/assets/f43786ba-b337-468f-ac2b-a66976cbc245" />
-# Sample Output Table
+## Step 6: Check Bucket Policy
 
-<img width="1025" height="191" alt="Screenshot 2026-08-22 115217" src="https://github.com/user-attachments/assets/9edd7229-6cb7-465b-bdf0-772d6abe4fd6" />
+1. Select *Permissions*.
+2. Locate *Bucket policy*.
+3. Check whether a bucket policy exists.
 
-# Result
+### Record
 
-All active cloud storage assets across AWS and Azure have been identified and assessed for security posture based on CIA principles, access control, encryption, and risk level.
+- Policy exists
+- No policy
+
+> *Note:* A missing bucket policy is not automatically a vulnerability. Access may be controlled through IAM and other AWS security mechanisms.
+
+<img width="1917" height="926" alt="image" src="https://github.com/user-attachments/assets/9f633ecf-4670-460e-b4ff-b5b230505c36" />
+
+
+## Step 7: Check Object Ownership and ACL
+
+1. In *Permissions, locate **Object Ownership*.
+2. Record the current configuration.
+
+A common secure configuration is:
+
+*Bucket owner enforced*
+
+This means:
+
+- ACLs are disabled.
+- Objects are owned by the bucket owner.
+- Access is controlled using policies.
+
+<img width="1917" height="917" alt="image" src="https://github.com/user-attachments/assets/6a75bf04-d17d-498f-977a-788d67c6ccd6" />
+
+
+## Step 8: Check Server Access Logging
+
+1. Go to *Properties*.
+2. Locate *Server access logging*.
+3. Record whether it is:
+   - Enabled
+   - Disabled
+
+### Security Purpose
+
+Logging helps investigate suspicious or unauthorized access to the bucket.
+
+
+<img width="1913" height="917" alt="image" src="https://github.com/user-attachments/assets/ec8c8d57-d95d-4ad7-98c9-1fd1b806b6c4" />
+
+
+## Result
+
+AWS S3 security configurations were analyzed and potential risks were identified.
